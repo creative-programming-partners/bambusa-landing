@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bambusa · Menaje de bambú para hoteles y restaurantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Bambusa, inicio">
+    <svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true"><path d="M16 3c4 6 4 20 0 26M16 9c3-3 7-4 11-3-1 4-5 7-11 7M16 17c-3-3-7-4-11-3 1 4 5 7 11 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span>Bambusa</span>
+  </a>
+  <nav class="links" aria-label="Principal">
+    <a href="#origen">Origen</a><a href="#catalogo">Catálogo</a><a href="#hoteles">Hoteles</a>
+  </nav>
+  <button class="cart" id="cart" aria-label="Tu cotización"><span>Cotización</span><b id="cartCount">0</b></button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-media">
+      <video id="heroVideo" src="assets/hero.mp4" poster="assets/platos.jpg" muted loop playsinline autoplay data-auto></video>
+      <img class="hero-fallback" src="assets/platos.jpg" alt="">
+      <div class="hero-shade"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow load" style="--d:.15s">Menaje de bambú · Hecho en Perú</p>
+      <h1 class="title">
+        <span class="line"><span class="load" style="--d:.25s">El bambú que tus</span></span>
+        <span class="line"><span class="load" style="--d:.38s">huéspedes <em>recuerdan.</em></span></span>
+      </h1>
+      <p class="lead load" style="--d:.55s">Platos, bandejas y amenities de bambú natural para hoteles y restaurantes que cuidan cada detalle.</p>
+      <div class="cta-row load" style="--d:.7s">
+        <a class="btn btn-solid" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-ghost" href="#hoteles">Para hoteles</a>
+      </div>
+      <dl class="stats load" style="--d:.85s">
+        <div><dt><span data-count="120">0</span>+</dt><dd>hoteles y restaurantes</dd></div>
+        <div><dt><span data-count="100">0</span>%</dt><dd>compostable</dd></div>
+        <div><dt><span data-count="5">0</span> años</dt><dd>de uso diario</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>Bambú Moso certificado FSC</span><i></i><span>Sin plástico</span><i></i><span>Apto para lavavajillas</span><i></i><span>Grabado con tu logo</span><i></i>
+      <span>Bambú Moso certificado FSC</span><i></i><span>Sin plástico</span><i></i><span>Apto para lavavajillas</span><i></i><span>Grabado con tu logo</span><i></i>
+    </div>
+  </div>
+
+  <!-- ORIGEN: scroll con video -->
+  <section class="origin" id="origen">
+    <div class="origin-sticky">
+      <div class="origin-media">
+        <img class="origin-fallback" src="assets/platos.jpg" alt="">
+        <video id="originVideo" src="assets/bosque-a-mesa.mp4" poster="assets/platos.jpg" muted playsinline preload="auto" data-scrub></video>
+        <div class="origin-veil"></div>
+      </div>
+      <div class="origin-copy">
+        <p class="eyebrow">Del bosque a tu mesa</p>
+        <ol class="steps">
+          <li class="step"><b>01</b><div><h3>Cosecha responsable</h3><p>Bambú de 5 años que vuelve a crecer sin replantar.</p></div></li>
+          <li class="step"><b>02</b><div><h3>Prensado y torneado</h3><p>Una sola pieza, sin pegamentos tóxicos.</p></div></li>
+          <li class="step"><b>03</b><div><h3>Acabado alimentario</h3><p>Aceite vegetal certificado, listo para servicio.</p></div></li>
+        </ol>
+        <div class="progress"><span id="originBar"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="catalog" id="catalogo">
+    <div class="section-head reveal">
+      <p class="eyebrow">Catálogo 2027</p>
+      <h2>Piezas que se sienten <em>a mano.</em></h2>
+    </div>
+    <div class="filters reveal" role="tablist">
+      <button class="chip is-on" data-filter="todo">Todo</button>
+      <button class="chip" data-filter="rest">Restaurantes</button>
+      <button class="chip" data-filter="hotel">Hoteles</button>
+    </div>
+    <div class="grid" id="grid">
+      <article class="card reveal" data-id="platos" data-cat="rest" style="--i:0">
+        <div class="card-img"><img src="assets/platos.jpg" alt="Set de platos de bambú"></div>
+        <div class="card-body"><h3>Set de platos Ola</h3><p>Desde <b>S/ 18</b> c/u</p></div>
+        <span class="card-open" aria-hidden="true">+</span>
+      </article>
+      <article class="card reveal" data-id="cubiertos" data-cat="rest" style="--i:1">
+        <div class="card-img"><img src="assets/cubiertos.jpg" alt="Cubiertos de bambú"></div>
+        <div class="card-body"><h3>Cubiertos Raíz</h3><p>Desde <b>S/ 9</b> el juego</p></div>
+        <span class="card-open" aria-hidden="true">+</span>
+      </article>
+      <article class="card reveal" data-id="bandeja" data-cat="hotel" style="--i:2">
+        <div class="card-img"><img src="assets/bandeja.jpg" alt="Bandeja de room service de bambú"></div>
+        <div class="card-body"><h3>Bandeja Alba</h3><p>Desde <b>S/ 64</b> c/u</p></div>
+        <span class="card-open" aria-hidden="true">+</span>
+      </article>
+      <article class="card reveal" data-id="amenities" data-cat="hotel" style="--i:3">
+        <div class="card-img"><img src="assets/amenities.jpg" alt="Amenities de bambú"></div>
+        <div class="card-body"><h3>Amenities Brote</h3><p>Desde <b>S/ 4</b> el kit</p></div>
+        <span class="card-open" aria-hidden="true">+</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOTELES -->
+  <section class="hotels" id="hoteles">
+    <div class="hotels-media reveal">
+      <video src="assets/bandeja-hotel.mp4" poster="assets/bandeja.jpg" muted loop playsinline autoplay data-auto></video>
+    </div>
+    <div class="hotels-copy reveal">
+      <p class="eyebrow">Para hoteles</p>
+      <h2>Tu marca, grabada en cada <em>bandeja.</em></h2>
+      <ul class="ticks">
+        <li>Grabado láser de tu logo desde 50 piezas</li>
+        <li>Reposición mensual sin contratos largos</li>
+        <li>Muestras gratis en Lima en 48 h</li>
+      </ul>
+      <a class="btn btn-solid" href="#cotizar">Pedir muestras</a>
+    </div>
+  </section>
+
+  <section class="final" id="cotizar">
+    <h2 class="reveal">¿Listo para cambiar el plástico <em>por bambú?</em></h2>
+    <a class="btn btn-wa reveal" href="#">Cotizar por WhatsApp</a>
+  </section>
+</main>
+
+<footer class="foot"><span>© 2027 Bambusa · Lima, Perú</span><span>Sitio de demostración</span></footer>
+
+<!-- FICHA DE PRODUCTO -->
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-x" data-close aria-label="Cerrar">×</button>
+    <div class="sheet-media">
+      <video id="spin" src="assets/plato-360.mp4" poster="assets/platos.jpg" muted loop playsinline data-auto></video>
+      <img id="sheetImg" class="sheet-fallback" src="assets/platos.jpg" alt="">
+      <span class="badge360">360°</span>
+    </div>
+    <div class="sheet-info">
+      <p class="eyebrow">Restaurantes</p>
+      <h3 id="sheetTitle">Set de platos Ola</h3>
+      <p class="sheet-desc">Torneados en una sola pieza de bambú Moso. Livianos, resistentes y aptos para lavavajillas.</p>
+      <p class="label">Acabado</p>
+      <div class="finishes" id="finishes">
+        <button class="finish is-on" data-f="natural"><i style="--c:#D2A56B"></i>Natural</button>
+        <button class="finish" data-f="tostado"><i style="--c:#8A5A2E"></i>Tostado</button>
+        <button class="finish" data-f="carbon"><i style="--c:#3B2A1E"></i>Carbón</button>
+      </div>
+      <dl class="specs">
+        <div><dt>Diámetro</dt><dd>27 / 22 / 18 cm</dd></div>
+        <div><dt>Peso</dt><dd>240 g</dd></div>
+        <div><dt>Entrega</dt><dd>7 días en Lima</dd></div>
+      </dl>
+      <label class="engrave"><span class="sw"><i></i></span>Grabar el logo de mi negocio <b>+ S/ 2 c/u</b></label>
+      <div class="buy">
+        <div class="qty">
+          <button id="minus" aria-label="Menos">−</button>
+          <output id="qty">24</output>
+          <button id="plus" aria-label="Más">+</button>
+        </div>
+        <div class="price"><span>Total</span><b id="total">S/ 432</b></div>
+      </div>
+      <button class="btn btn-solid btn-add" id="add"><span class="t1">Agregar a cotización</span><span class="t2">✓ Agregado</span></button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">Agregado a tu cotización</div>
+
+<script src="script.js"></script>
+</body>
+</html>
